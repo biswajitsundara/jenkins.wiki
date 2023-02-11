@@ -12,7 +12,7 @@
 * Since this is the first login
 * The setup screens will appear
 
-### 4. Setup Screen - Unlock Jenkins
+### Setup Screen - Unlock Jenkins
 * On the screen it displays the location from where to get the initial password 
 * E.g `D:\Users\biswa007\.jenkins\secrets\initialAdminPassword`
 * Enter the password and then click `continue`
