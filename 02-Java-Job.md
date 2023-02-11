@@ -15,6 +15,19 @@ Let's build a jenkins job that gets the code from github and runs periodically.
 * Enter the RepositoryURL = `https://github.com/bis-test/HelloJava`
 * Branches to build = `*/master`
 
+### Build Triggers - Periodically
+* We can schedule the job to trigger automatically.
+* Option `Build Periodically` will trigger based on the clock
+* Means it will trigger daily, monthly, hourly, after few minutes etc.
+* E.g `H/5 * * * *` will trigger the job every 5 minutes
+
+### Build Triggers - Poll SCM
+* Option `Poll Scm` will check the git repo as per the specified interval
+* The schedule `H/5 * * * *` will check git repo every 5 minutes
+* If there are any changes then it will trigger the job else it won't
+* When we open the job, we can see the `Git Polling Log`
+* We can see there that it's checking the repository to see if any updates are pushed
+
 ### Build Steps
 * Click on `Add Build Step` button
 * Select option `Execute Windows batch command`
