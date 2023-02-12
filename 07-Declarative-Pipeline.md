@@ -33,4 +33,17 @@ pipeline {
 * Here the credentialsId: `bisssh` refers to the credential that we have created in Jenkins
 * Push the changes to github remote.
 
+### Create the job
+* Go to Dashboard -> New Item 
+* Enter the jobname without space -> Pipeline -> OK
+
+### Configure the job
+* General -> Github project -> Project url = `https://github.com/biswajitsundara/selenium-mocha-typescript/`
+* Pipeline definition = `Pipeline script from SCM`
+* SCM = `Git`
+* Repository url = `git@github.com:biswajitsundara/selenium-mocha-typescript.git`
+* Credentials = `biswajit-ssh-key` (that we have created)
+* Branch = `*/master` (change it if we need to use other branch)
+* Script Path = `Jenkinsfile` (file name of the Jenkins pipeline script that's in github)
+* Save -> Build Now  
 
