@@ -46,6 +46,11 @@ We can configure the email notification to be sent from Jenkins when the build f
 1. Open any free style job (E.g Hello Java)
 1. Go to `Post Build Actions`
 1. E-mail Notification: `Ricipients bismail@gmail.com`
-1. `Tick send email for every unstable build`
-1. 
+1. Tick `send email for every unstable build`
+1. The job should fail then only the email will trigger
+1. Add some code may be running an incorrect file `java HelloWorld1.java`
+1. Click on `Build now`
+1. The email notification is sent to the email id provided
+1. Go to the job console -
+1. At the last we will see Sending e-mails to: `bismail@gmail.com`
 
