@@ -14,17 +14,20 @@ A build parameter allows us to pass data into our Jenkins jobs.
  parameters {
     booleanParam(name: 'TOGGLE', defaultValue: true, description: 'Toggle this value')
    }
- stage('Display') {
+ 
+stage('Display') {
       steps {
          echo "Toggle: ${params.TOGGLE}"
       }
    }
- stage('Conditions') {
+ 
+stage('Conditions') {
      steps {
          script{
             if("${params.TOGGLE}".toBoolean()){
                echo 'Toggle is ON'
-            }else{
+            } 
+            else{
                 echo 'Toggle is off'
             }
           }
