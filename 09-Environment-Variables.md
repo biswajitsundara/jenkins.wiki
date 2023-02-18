@@ -8,6 +8,33 @@ Environment variables are two types - `Global` & `Local`
 * Some examples are like current build status, build number, job name etc.
 * Append `env-vars.html` to the server's URL to get the list of environment variables. 
 * For a locally hosted Jenkins server, the URL would be: http://localhost:8080/env-vars.html.
+<pre>
+pipeline {
+    
+    agent any
+    
+    stages {
+  
+        stage('Test') {
+          steps{
+              echo "BUILD_NUMBER = ${BUILD_NUMBER}"
+              echo "BUILD_ID = ${env.BUILD_ID}"
+              echo "BUILD_DISPLAY_NAME = ${BUILD_DISPLAY_NAME}"
+              echo "JOB_NAME = ${JOB_NAME}"
+              echo "JOB_BASE_NAME = ${JOB_BASE_NAME}"
+              echo "BUILD_TAG = ${BUILD_TAG}"
+              echo "EXECUTOR_NUMBER = ${EXECUTOR_NUMBER}"
+              echo "NODE_NAME = ${NODE_NAME}"
+              echo "NODE_LABEL = ${NODE_LABELS}"
+              echo "WORKSPACE = ${WORKSPACE}"
+              echo "JENKINS_HOME = ${JENKINS_HOME}"
+              bat 'echo JENKINS_URL %JENKINS_URL%'
+              bat 'echo %BUILD_URL%'
+            }    
+          }    
+    }
+}
+</pre>
 
 ## Local Environment Variables
 * Local environment means these are local to the jobs and can't be accessed outside.
