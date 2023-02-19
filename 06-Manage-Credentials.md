@@ -57,4 +57,15 @@ git credentialsId: 'bisssh', url: 'git@github.com:biswajitsundara/selenium-mocha
 </pre>
 
 
+### Create credential in Jenkins (Alternative)
+* Above we have discussed how to create credential using SSH
+* For Github it will work only SSH however for other apps we can connect using username/password also
+* Dashboard -> Manage Jenkins -> Security -> Manage Credentials
+* Under domains (global) -> Hover and click -> Add Credentials
+* Kind - Username with password
+* Scope - Global (Jenkins, nodes, items, all child items etc)
+* username - `<your username>`
+* password - `<your password>`
+* ID - Leave it blank it will generate
+* description - optional but mention it so if there are more users it's easy to identify
 
