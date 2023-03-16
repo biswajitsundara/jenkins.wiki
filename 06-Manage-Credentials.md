@@ -69,3 +69,11 @@ git credentialsId: 'bisssh', url: 'git@github.com:biswajitsundara/selenium-mocha
 * ID - Leave it blank it will generate
 * description - optional but mention it so if there are more users it's easy to identify
 
+### Please note
+* Let's say the Jenkins pipeline runs on kubernetes POD (agent)
+* Then we don't have to set the SSH key in the kubernetes POD
+* We can generate the SSH key in any system
+* Put the private key in the Jenkins & public key in the github
+* Then it will work
+* Also note that in Jenkins credential, SSH key with passphrase doesn't work sometimes
+* So try without passphrase if you encounter any issues.
