@@ -67,3 +67,43 @@ pipeline {
 }
 </pre>
 
+## Global variable in pipeline
+Lets talk about using variables that would work across stages.
+* We can change the variable values only inside `script` block
+* We can define variable like `def Myname` outside the pipeline, we can't put inside.
+* Or we can have variables inside `environment` block and change the value in any stage.
+* Remember when we declare an empty variable like `USER_CAT` don't use `env.USER_CAT` use only `USER_CAT`  
+<pre>
+def Myname
+pipeline {
+    
+agent any
+    environment {
+        DISABLE_AUTH = 'true'
+        DB_ENGINE    = 'sqlite'
+        USER_CAT = ''
+    }
+    stages {
+        
+        stage('Set Variables') {
+            steps {
+                script{
+                   Myname = "Mark"
+                   echo "My variable contains: ${Myname}"
+                   DB_ENGINE="oracle"
+                   USER_CAT="application"
+                } 
+            }
+        }
+        
+        stage('Display') {
+            steps {
+                echo "My variable contains: ${Myname}"
+                echo "Database engine is ${DB_ENGINE}"
+                echo "Disable auth is ${env.DISABLE_AUTH}"
+                echo "User category ${USER_CAT}"
+            }
+        }
+    }
+}
+</pre>
